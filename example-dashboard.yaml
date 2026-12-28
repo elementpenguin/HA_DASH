@@ -1,0 +1,79 @@
+# Paste into a new dashboard (three dots > Edit > three dots > Raw configuration editor)
+# and replace every entity with your own. Every part is optional: delete what you don't have.
+views:
+  - title: Kitchen
+    path: home
+    type: panel
+    cards:
+      - type: custom:kitchen-card
+        backdrop: mist        # mist, stone or coffee
+        effects: full         # full, or reduced for a slow tablet
+        weather: weather.forecast_home
+
+        cameras:              # four on Home; popup_only ones are only on the Cameras page
+          - entity: camera.driveway
+            name: Driveway
+          - entity: camera.garage
+            name: Garage
+            popup_only: true
+
+        lights:               # up to four on Home; can be changed later on the screen itself
+          - entity: light.kitchen
+            name: Kitchen
+          - entity: light.front_door
+            name: Front Door
+            icon: mdi:coach-lamp
+
+        calendars:
+          - entity: calendar.family
+            color: "#d39a52"
+
+        countdowns:           # MM-DD repeats every year; YYYY-MM-DD is one time, end is optional
+          - name: Holiday
+            date: "12-25"
+            icon: mdi:palm-tree
+
+        players:              # "now playing" on Home
+          - entity: media_player.kitchen_speaker
+            name: Kitchen
+            icon: mdi:speaker
+          - entity: media_player.living_room_tv
+            name: TV
+            icon: mdi:television
+
+        speakers:             # Music page. ma = the same speaker in Music Assistant (optional)
+          - entity: media_player.kitchen_speaker
+            name: Kitchen
+            icon: mdi:speaker
+            # ma: media_player.kitchen_speaker_2
+        # music: YOUR_MUSIC_ASSISTANT_CONFIG_ENTRY_ID
+        # music_app: YOUR_MUSIC_ASSISTANT_APP_SLUG
+
+        tvs:                  # Media page, made for Apple TVs
+          - entity: media_player.living_room_tv
+            name: Living Room TV
+        # plex: shell_command.plex_activity
+
+        rooms:                # Rooms page
+          - name: Kitchen
+            status:           # temperature, thermostat or door shown beside the name
+              - sensor.kitchen_temperature
+            items:
+              - entity: light.kitchen
+                name: Main Lights
+                label: Kitchen       # its name outside the room
+              - entity: switch.kitchen_lamp
+                name: Lamp
+                light: true          # a plug that "All lights off" should switch too
+              - entity: switch.slow_cooker
+                name: Slow Cooker
+                ask: true            # opens its controls instead of switching on a tap
+
+        # Photo screen saver. Leave this out for no photos and no Photos button.
+        # photos:
+        #   folder: media-source://media_source/local/kitchen-photos
+        #   sync: shell_command.kitchen_photos   # only for an iCloud album
+        #   after: 5                  # minutes without a touch
+        #   every: 30                 # seconds per picture
+        #   clip: 60                  # longest a video plays, in seconds
+        #   night: ["23:00", "06:00"] # black screen with a dim clock
